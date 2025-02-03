@@ -149,11 +149,6 @@ This module provides a set of authentication-related routes for user registratio
 - OTP-based email and password verification
 - Environment-based cookie settings (production vs. development)
 
-## Error Handling
-- Comprehensive error responses
-- Consistent error message structure
-- Appropriate HTTP status codes
-
 ## Note
 - All routes (except login/registration) require JWT authentication
 - Tokens expire after 1 day
