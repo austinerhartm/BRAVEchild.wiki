@@ -18,7 +18,7 @@ Homepage for BRAVE child donation webpage
 
 ## Structure
 
-###Components
+### Components
 - **Navigation Bar**
   - Fixed positioning
   - Logo and menu items
@@ -48,8 +48,8 @@ Homepage for BRAVE child donation webpage
 - Social Media Icon Integration
 
 ## Styling
--Flex-based Layouts
--Consistent color scheme 
--Interactive buttons
+- Flex-based Layouts
+- Consistent color scheme 
+- Interactive buttons
 
 
