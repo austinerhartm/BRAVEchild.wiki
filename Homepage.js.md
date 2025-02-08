@@ -1,16 +1,16 @@
-# HomePage.js Documentation
+# Homepage.js Documentation
 
 ## Overview
 * Displays information about the charity through text and images.
 * Houses links for login, create user, and donations via the navbar.
 
 ---
-# HomePage
+# Homepage
 Homepage for BRAVE child donation webpage
 
-### HomePage.js
+### Homepage.js
 
-[HomePage.js Documentation](https://github.com/austinerhartm/BRAVEchild/wiki/HomePage.js)
+[Homepage.js Documentation](https://github.com/austinerhartm/BRAVEchild/wiki/Homepage.js)
 
 - Allows the user to see information about the charity
 - Provides links to create an account, login, or donate
