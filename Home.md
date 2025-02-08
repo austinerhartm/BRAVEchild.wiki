@@ -1,6 +1,6 @@
 ## BRAVEChild Documentation Wiki
 
-Welcome to the BRAVEChild documentation wiki. This wiki serves as a comprehensive guide to help you understand and use the various components of the Bar Jumper project. Below you'll find a layout to navigate through the documentation.
+Welcome to the BRAVEChild documentation wiki. This wiki serves as a comprehensive guide to help you understand and use the various components of the BRAVE Child project. Below you'll find a layout to navigate through the documentation.
 
 ## Table of Contents
 
