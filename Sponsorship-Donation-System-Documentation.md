@@ -1,94 +1,187 @@
-# Sponsorship Donation System Documentation #
-This documentation provides an overview of the sponsorship donation system, which consists of three main components: sponsor.js, submit_sponsor.js, and DonationForm.js. These components work together to handle donation submissions from users and store them in a database.
+# Sponsor Donation System
 
+## Overview
+The Sponsor Donation system is a React-based donation platform that allows users to make either monthly or one-time donations. The system consists of multiple components that handle different aspects of the donation process, from selecting amounts to collecting donor information.
 
-# Overview #
-The sponsorship donation system allows users to submit donations through a form. The data is sent to a backend API, which stores the donation information in a database. The system consists of:
+## Components
 
-A backend API endpoint (sponsor.js) to handle donation requests.
+### `SponsorDonation`
+The main container component that manages the overall donation form state and logic.
 
-A service function (submit_sponsor.js) to send donation data to the backend.
+#### Props
+```markdown
+* `onSubmit` (optional): Function to override default submit behavior when used in other contexts (e.g., homepage)
+```
 
-A React component (DonationForm.js) to render the donation form and handle user input.
+#### State Structure
+```javascript
+{
+    isMonthly: boolean,
+    selectedAmount: number | null,
+    customAmount: string,
+    fName: string,
+    lName: string,
+    email: string
+}
+```
 
-API Endpoint (sponsor.js)
-Description
-This file defines an Express.js router that handles POST requests to the /donate endpoint. It receives donation data, validates it, and stores it in the database.
+#### Key Features
+* Form validation
+* Amount validation
+* Error handling
+* State management for all child components
+* Routing capability for form submission
 
-Endpoint
-POST /donate: Accepts donation data and stores it in the sponsors table.
+---
 
-Request Body
-The following fields are required:
+### `ContributionToggle`
+A toggle component that allows users to switch between monthly and one-time donations.
 
-user_id (number): The ID of the user making the donation.
+#### Props
+```markdown
+* `isMonthly`: boolean - Current state of the toggle
+* `onChange`: (value: boolean) => void - Handler for toggle changes
+```
 
-amount (number): The donation amount.
+#### CSS Classes
+```markdown
+* `.toggle-container`: Main container
+* `.toggle-option`: Individual toggle buttons
+* `.active`: Applied to the currently selected option
+```
 
-for_child (string): Specifies the recipient of the donation (e.g., "all").
+---
 
+### `PresetAmountButtons`
+Displays a row of preset donation amount buttons.
 
-## Service Function (submit_sponsor.js) ##
-Description
-This file contains a function submit_sponsor that sends donation data to the backend API. It constructs the request payload and handles the API response.
+#### Props
+```markdown
+* `amounts`: number[] - Array of preset donation amounts
+* `selectedAmount`: number | null - Currently selected amount
+* `onSelect`: (amount: number) => void - Handler for amount selection
+```
 
-Parameters
-sponsorData (object): Contains the donation data (e.g., amount).
+#### CSS Classes
+```markdown
+* `.preset-amounts`: Container for amount buttons
+* `.amount-button`: Individual amount buttons
+* `.selected`: Applied to the currently selected amount
+```
 
-Request Payload
-The function sends the following data to the /donate endpoint:
+---
 
-Response
-Success: Returns the JSON response from the API.
+### `CustomAmountField`
+Allows users to enter a custom donation amount.
 
-Error: Throws an error if the request fails.
+#### Props
+```markdown
+* `value`: string - Current custom amount value
+* `onChange`: (value: string) => void - Handler for amount changes
+* `onFocus`: () => void - Handler for field focus event
+* `onBlur`: () => void - Handler for field blur event
+```
 
-## React Component (DonationForm.js) ##
-Description
-This React component renders a donation form and handles user input. When the form is submitted, it calls the submit_sponsor function to send the data to the backend.
+#### Features
+* Minimum amount validation
+* Clear selected preset amount on focus
+* Validate amount on blur
 
-State Variables
-fname: Stores the user's first name.
+---
 
-lname: Stores the user's last name.
+### `DonationForm`
+Collects donor information through a form interface.
 
-email: Stores the user's email address.
+#### Props
+```markdown
+* `formData`: Object containing form field values
+* `onChange`: (event: ChangeEvent) => void - Handler for form field changes
+* `errors`: Object containing form validation errors
+```
 
-amount: Stores the donation amount.
+#### Form Fields
+* First Name
+* Last Name
+* Email
 
-message: Stores a success or error message to display to the user.
+## Validation Rules
 
-Form Fields
-First Name
+### Amount Validation
+* Minimum donation amount: $5
+* Either preset amount or valid custom amount required
+* Custom amount validated on blur
+* Allows typing below minimum while focused
 
-Last Name
+### Form Validation
+* All fields (fName, lName, email) are required
+* Valid donation amount required
+* Validation performed on form submission
 
-Email
+## State Management
 
-Amount ($)
+The system uses React's useState hook for state management with the following key states:
+* Form data (donor information)
+* Error messages
+* Input validation states
+* Toggle states
 
-Event Handlers
-handleSubmit: Handles form submission, calls submit_sponsor, and updates the state with the result.
+## Error Handling
 
-Flow of Data
-The user fills out the donation form in the DonationForm component.
+The system provides error feedback for:
+* Missing required fields
+* Invalid donation amounts
+* Form submission errors
 
-On submission, the submit_sponsor function is called with the form data.
+## Usage Example
 
-The submit_sponsor function sends a POST request to the /donate endpoint.
+```javascript
+// Basic usage in a React component
+import SponsorDonation from './components/SponsorDonation';
 
-The sponsor.js API endpoint validates the data and inserts it into the database.
+const HomePage = () => {
+    const handleDonationSubmit = (e, formData) => {
+        // Handle donation submission
+        navigate('/sponsor-donation', { state: formData });
+    };
 
-The API responds with a success or error message, which is displayed to the user.
+    return (
+        <SponsorDonation onSubmit={handleDonationSubmit} />
+    );
+};
+```
 
-Error Handling
-Form Validation: The form ensures all required fields are filled out.
+## Styling
 
-API Errors: Errors from the API are caught and displayed to the user.
+The system uses separate CSS files for each component to maintain clean separation of concerns:
+* `SponsorDonations.css`
+* `ContributionToggle.css`
+* `PresetAmountButtons.css`
+* `CustomAmountField.css`
+* `DonationForm.css`
 
-Database Errors: Database errors are logged and returned to the client.
+Each component's styles are scoped to prevent conflicts and maintain modularity.
 
-Dependencies
-Backend: Express.js, MySQL (or another database driver).
+## Navigation
 
-Frontend: React, Fetch API.
+The system supports navigation between pages while maintaining form state:
+* Form data can be passed between pages using React Router's location state
+* Form fields are preserved when navigating from home page to sponsor page
+* Validation only occurs on the sponsor donation page
+
+## Component Directory Structure
+```
+src/
+├── components/
+│   ├── SponsorDonation.js
+│   ├── sponsor/
+│   │   ├── ContributionToggle.js
+│   │   ├── PresetAmountButtons.js
+│   │   ├── CustomAmountField.js
+│   │   └── DonationForm.js
+│   └── styles/
+│       ├── SponsorDonations.css
+│       ├── ContributionToggle.css
+│       ├── PresetAmountButtons.css
+│       ├── CustomAmountField.css
+│       └── DonationForm.css
+```
