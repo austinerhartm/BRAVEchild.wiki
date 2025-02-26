@@ -177,11 +177,12 @@ src/
 │   │   ├── ContributionToggle.js
 │   │   ├── PresetAmountButtons.js
 │   │   ├── CustomAmountField.js
-│   │   └── DonationForm.js
-│   └── styles/
-│       ├── SponsorDonations.css
-│       ├── ContributionToggle.css
-│       ├── PresetAmountButtons.css
-│       ├── CustomAmountField.css
-│       └── DonationForm.css
+│       └── DonationForm.js
+|
+├── styles/
+│   ├── SponsorDonations.css
+│   ├── ContributionToggle.css
+│   ├── PresetAmountButtons.css
+│   ├── CustomAmountField.css
+│   └── DonationForm.css
 ```
