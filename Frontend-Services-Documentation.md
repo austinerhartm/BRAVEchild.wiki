@@ -152,3 +152,42 @@ async function displayDonationProgress() {
 ```
 REACT_APP_API_BASE_URL=https://your-api-domain.com
 ```
+
+# Sponsor Donation Submission Function 
+
+## Overview 
+This module provides a function to submit donor information collected from the sponsor donation form for placement in the BRAVE child database. 
+
+## Function Details
+
+### `submit_sponsor()`
+- **Purpose**: Post donation form information into the database 
+- **Return Type**: Promise resolving to JSON response
+
+### API Request Configuration
+- **Endpoint**: `/sponsor/donate`
+- **HTTP Method**: POST
+- **Content Type**: `application/json`
+
+## Error Handling
+- Throws an error if the API request fails
+- Logs detailed error information to console
+
+## Usage Example 
+```javascript
+import { submit_sponsor } from './sponsorService';
+
+async function processDonation() {
+  try {
+    // With selected amount
+    const result1 = await submit_sponsor({ selectedAmount: 50 });
+    console.log('Donation successful:', result1);
+    
+    // Or with custom amount
+    const result2 = await submit_sponsor({ customAmount: 75.50 });
+    console.log('Donation successful:', result2);
+  } catch (error) {
+    console.error('Donation failed:', error);
+  }
+}
+```
