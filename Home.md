@@ -7,7 +7,6 @@ Welcome to the BRAVEChild documentation wiki. This wiki serves as a comprehensiv
 - [Introduction](#introduction)
 - [Getting Started](#getting-started)
 - [Component Documentation](#component-documentation)
-  - [HomePage.js](#Homepage.js)
 
 ---
 
