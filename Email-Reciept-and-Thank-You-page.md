@@ -1,4 +1,4 @@
-# Email Receipt and Thank You Page System
+# Email Receipt and Thank You Page Documentation
 
 ## Overview
 The Email Receipt and Thank You Page system extends the BRAVEChild donation platform with automated email receipts and a confirmation page that displays after successful donations. This system provides donors with immediate feedback and transaction records for their charitable contributions.
