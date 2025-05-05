@@ -52,4 +52,17 @@ Homepage for BRAVE child donation webpage
 - Consistent color scheme 
 - Interactive buttons
 
+---
+
+## Usage of custom images single/multiple
+
+function Homepage() {
+   return (
+     <div className="YourClassName">
+        <img src="/YourImportedPic.jpg" alt="refName" />
+        <img src="/YourSecondImportedPic.jpg" alt="refName" />
+     </div>
+   );
+}
+
 
