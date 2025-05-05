@@ -55,6 +55,8 @@ Homepage for BRAVE child donation webpage
 ---
 
 ## Usage of custom images single/multiple
+```jsx
+import ImportedPicVariableName from "/YourPathToImportedPic"
 
 function Homepage() {
    return (
