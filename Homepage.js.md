@@ -55,6 +55,8 @@ Homepage for BRAVE child donation webpage
 ---
 
 ## Usage of custom images single/multiple
+- To follow better coding practices, avoid placing images in public folders.
+
 ```jsx
 import ImportedPicVariableName from "/YourPathToImportedPic"
 
